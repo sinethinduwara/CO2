@@ -5,3 +5,16 @@ const guessInput = document.getElementById('guess');
 const errEl = document.getElementById('err');
 const startScreen = document.getElementById('start-screen');
 const resultScreen = document.getElementById('result-screen'); 
+
+function makeBalloonSvg(color, width) {
+  return `
+    <svg width="${width}" viewBox="0 0 60 78" style="display:block; margin:auto;">
+      <ellipse cx="30" cy="34" rx="28" ry="33" fill="${color}" />
+      <path d="M30 65l-6 11h12z" fill="${color}" />
+      <ellipse cx="19" cy="21" rx="6" ry="11" fill="#fff" opacity="0.45" transform="rotate(30 19 21)" />
+      <circle cx="21" cy="37" r="3" fill="#12355b" />
+      <circle cx="39" cy="37" r="3" fill="#12355b" />
+      <path d="M22 46q8 8 16 0" stroke="#12355b" stroke-width="3" fill="none" stroke-linecap="round" />
+    </svg>
+  `;
+}
