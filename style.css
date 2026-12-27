@@ -1,0 +1,33 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Noto Sans Sinhala', sans-serif;
+  color: #12355b;
+  background: linear-gradient(180deg, #4ba9f2 0%, #78c2f8 55%, #b5defd 100%) fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+  padding: 32px 16px;
+}
+
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+}
+
+.subtitle {
+  margin-top: 8px;
+  font-size: 1.15rem;
+}
