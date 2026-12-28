@@ -238,3 +238,15 @@ th, td {
   border-bottom: 1px solid rgba(18, 53, 91, 0.15);
   text-align: left;
 }
+.fly {
+  position: fixed;
+  bottom: -120px;
+  pointer-events: none;
+  z-index: 20;
+  animation: flyUp linear forwards;
+}
+
+@keyframes flyUp {
+  to { transform: translate(var(--dx), -125vh) rotate(18deg); }
+}
+
