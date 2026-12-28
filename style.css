@@ -199,3 +199,20 @@ input[type="number"]:focus {
     grid-template-columns: 1fr;
   }
 }
+.num {
+  font-size: 1.9rem;
+  font-weight: 800;
+  display: block;
+}
+
+.note {
+  font-size: 0.9rem;
+}
+
+.pop {
+  animation: pop 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.75) translateY(20px); }
+}
