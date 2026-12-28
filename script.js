@@ -18,3 +18,43 @@ function makeBalloonSvg(color, width) {
     </svg>
   `;
 }
+document.querySelectorAll('.top-balloon').forEach(el => {
+  el.innerHTML = makeBalloonSvg(el.dataset.color, 78);
+});
+
+function animateNumber(el, target, decimals = 0, suffix = '') {
+  const start = performance.now();
+  const duration = 1200;
+
+  function tick(now) {
+    const progress = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const val = target * eased;
+
+    if (decimals > 0) {
+      el.textContent = val.toFixed(decimals) + suffix;
+    } else {
+      el.textContent = Math.round(val).toLocaleString('en-US') + suffix;
+    }
+
+    if (progress < 1) {
+      requestAnimationFrame(tick);
+    }
+  }
+
+  requestAnimationFrame(tick);
+}
+
+function launchBalloons() {
+  for (let i = 0; i < 28; i++) {
+    const div = document.createElement('div');
+    div.className = 'fly';
+    div.innerHTML = makeBalloonSvg(colors[i % colors.length], 34 + Math.random() * 34);
+    div.style.left = (Math.random() * 92) + 'vw';
+    div.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+    div.style.animationDuration = (3 + Math.random() * 2.5) + 's';
+    div.style.animationDelay = Math.random() + 's';
+    div.addEventListener('animationend', () => div.remove());
+    document.body.appendChild(div);
+  }
+}

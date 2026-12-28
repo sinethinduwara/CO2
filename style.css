@@ -249,4 +249,3 @@ th, td {
 @keyframes flyUp {
   to { transform: translate(var(--dx), -125vh) rotate(18deg); }
 }
-
