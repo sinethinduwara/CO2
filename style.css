@@ -216,3 +216,25 @@ input[type="number"]:focus {
 @keyframes pop {
   from { opacity: 0; transform: scale(0.75) translateY(20px); }
 }
+details {
+  margin-top: 28px;
+  text-align: left;
+}
+
+summary {
+  font-weight: 600;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+th, td {
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(18, 53, 91, 0.15);
+  text-align: left;
+}
