@@ -149,3 +149,15 @@ function getAgeMessage(age) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
   launchBalloons();
 }
+document.getElementById('calc-btn').addEventListener('click', calculate);
+ageInput.addEventListener('keydown', e => { if (e.key === 'Enter') calculate(); });
+guessInput.addEventListener('keydown', e => { if (e.key === 'Enter') calculate(); });
+
+document.getElementById('again-btn').addEventListener('click', () => {
+  resultScreen.classList.add('hidden');
+  startScreen.classList.remove('hidden');
+  ageInput.value = '';
+  guessInput.value = '';
+  document.getElementById('work-out').textContent = '';
+  ageInput.focus();
+});
