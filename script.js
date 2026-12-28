@@ -58,3 +58,20 @@ function launchBalloons() {
     document.body.appendChild(div);
   }
 }
+function getDailyCO2(age) {
+  if (age <= 1) return 200;
+  if (age <= 10) return 450;
+  if (age <= 18) return 825;
+  if (age <= 60) return 1000;
+  return 775;
+}
+
+function getAgeMessage(age) {
+  if (age <= 5) return "A tiny one! Even your little balloons are super cute.";
+  if (age <= 12) return "Don't run around too much, or the house will fill up with balloons!";
+  if (age <= 19) return "With all that teen energy, you could decorate a whole party.";
+  if (age < 60) return "With your daily CO2, you could start a balloon factory.";
+  return "Still young at heart! Your breath can still fill plenty of balloons.";
+}
+
+ 
