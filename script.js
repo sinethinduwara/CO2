@@ -74,4 +74,78 @@ function getAgeMessage(age) {
   return "Still young at heart! Your breath can still fill plenty of balloons.";
 }
 
- 
+ function calculate() {
+  const rawAge = ageInput.value;
+  const rawGuess = guessInput.value;
+
+  if (rawAge === '' || Number(rawAge) < 0 || Number(rawAge) > 120) {
+    errEl.textContent = "Please enter an age from 0 to 120.";
+    return;
+  }
+
+  if (rawGuess === '' || Number(rawGuess) < 0) {
+    errEl.textContent = "Take a guess first. It's fine to be wrong.";
+    return;
+  }
+
+  errEl.textContent = '';
+
+  const age = Math.floor(Number(rawAge));
+  const guess = Math.round(Number(rawGuess));
+  const dayCO2 = getDailyCO2(age);
+  const yearCO2 = dayCO2 * 365;
+
+  document.getElementById('age-msg').textContent = getAgeMessage(age);
+  animateNumber(document.getElementById('co2-day'), dayCO2, 0, ' g');
+  document.getElementById('co2-day-kg').textContent = `(${dayCO2 / 1000} kg)`;
+  animateNumber(document.getElementById('co2-year'), yearCO2 / 1000, 1, ' kg');
+
+  const sizes = [
+    { name: 'Small balloons (9")', color: '#35c78a', width: 36, grams: 12 },
+    { name: 'Normal balloons (11-12")', color: '#2f9bff', width: 48, grams: 22.5 },
+    { name: 'Big balloons (16")', color: '#8b6cff', width: 62, grams: 64 }
+  ];
+
+  const cardsContainer = document.getElementById('balloon-cards');
+  cardsContainer.innerHTML = '';
+
+  sizes.forEach((item, idx) => {
+    const perDay = Math.floor(dayCO2 / item.grams);
+    const perYear = Math.floor(yearCO2 / item.grams);
+
+    const card = document.createElement('div');
+    card.className = 'glass pop';
+    card.style.animationDelay = (idx * 0.1) + 's';
+    card.innerHTML = `
+      ${makeBalloonSvg(item.color, item.width)}
+      <h3 style="margin-top: 8px; font-weight: 600;">${item.name}</h3>
+      <div style="margin-top: 6px;"><span class="num" id="b-day-${idx}">0</span>per day</div>
+      <div style="margin-top: 8px;"><span class="num" id="b-year-${idx}">0</span>per year</div>
+    `;
+    cardsContainer.appendChild(card);
+
+    animateNumber(document.getElementById(`b-day-${idx}`), perDay);
+    animateNumber(document.getElementById(`b-year-${idx}`), perYear);
+  });
+
+  const actualNormal = Math.floor(dayCO2 / 22.5);
+  let verdict = "Oops, a bit too high! Love the confidence.";
+  if (Math.abs(guess - actualNormal) <= actualNormal * 0.2) {
+    verdict = "Wow, almost spot on! Are you a balloon scientist?";
+  } else if (guess < actualNormal) {
+    verdict = "Way more than you thought! Super lungs.";
+  }
+
+  document.getElementById('compare-msg').textContent =
+    `Your guess: ${guess.toLocaleString('en-US')} | Actual (normal balloons):
+     ${actualNormal.toLocaleString('en-US')} — ${verdict}`;
+
+  document.getElementById('work-out').textContent =
+    `Your numbers: ${dayCO2} g x 365 = ${yearCO2.toLocaleString('en-US')} g per year. 
+    ${dayCO2} / 22.5 = ${actualNormal} normal balloons per day.`;
+
+  startScreen.classList.add('hidden');
+  resultScreen.classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  launchBalloons();
+}
