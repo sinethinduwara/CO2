@@ -92,3 +92,24 @@ h1 {
     font-size: 1.9rem;
   }
 }
+.swing {
+  transform-origin: 50% 18%;
+  animation: swing 3.6s ease-in-out infinite;
+}
+
+.swing.delay {
+  animation-delay: -1.8s;
+}
+
+@keyframes swing {
+  0%, 100% { transform: rotate(-3.5deg); }
+  50% { transform: rotate(3.5deg); }
+}
+
+.string {
+  width: 2px;
+  height: 50px;
+  margin: -2px auto 0;
+  background: #12355b;
+  opacity: 0.5;
+}
