@@ -69,3 +69,11 @@ h1 {
   from { transform: translateX(-200px); }
   to { transform: translateX(105vw); }
 }
+.glass {
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  border-radius: 28px;
+  box-shadow: 0 14px 35px rgba(20, 70, 130, 0.16);
+  padding: 20px;
+}
